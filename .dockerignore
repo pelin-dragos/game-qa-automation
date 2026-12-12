@@ -6,4 +6,5 @@
 !src/**
 !scripts/**
 !tests/**
+!replays/**
 **/__pycache__

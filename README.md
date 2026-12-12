@@ -3,11 +3,12 @@
 Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
 project: the subject is the testing around it.
 
-**Status:** stage 2 (the game).
+**Status:** stage 3 (testing the packaged build).
 
 ```
 uv run parcelbot                     # play
-uv run pytest                        # rules, saving, command line, a winning replay
+uv run pytest                        # everything, the packaged build included (about 30 s)
+uv run pytest -m "not build"         # without packaging the game
 uv run python scripts/spike.py       # same frames on Windows, Linux and in a build?
 ```
 
@@ -24,6 +25,18 @@ the level. Three levels, three lives.
 
 Save from the pause menu; `CONTINUE` in the main menu loads it.
 
+## Testing a build
+
+`uv run pytest tests/packaged` packages the game with PyInstaller and checks the result from
+outside: it starts and quits, the recorded replays in `replays/` still finish each level, and a
+save continues as if the game had never stopped. Set `PARCELBOT_BUILD` to an executable to test
+that one instead. After an intended change to a level or a rule:
+`uv run python scripts/record_replays.py`, and read the diff.
+
+To report a defect found by playing: `uv run parcelbot --record session.txt`, then attach the
+file and the seed. It replays with `--headless --seed N --inputs session.txt`. A session that used
+`CONTINUE` also needs the save file it started from.
+
 ## Driving it without a window
 
 ```
@@ -32,7 +45,8 @@ uv run parcelbot --headless --seed 7 --inputs win.txt --frames out
 ```
 
 A replay holds one input per frame: `U D L R` move, `.` nothing, `E` confirm, `P` pause. The same
-seed and replay give the same game. `--save` chooses the save file. The log goes to standard
+seed and replay give the same game. `--save` chooses the save file, `--level 2` starts on a level. The log goes to standard
 output; an unexpected error is logged with the seed and frame and exits with code 70.
 
-Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md).
+Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md),
+[stage 3](docs/stage-3-driving.md).
