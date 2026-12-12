@@ -21,6 +21,8 @@ module-name = "parcelbot"
 [dependency-groups]
 dev = [
     "mypy>=2.4.1",
+    "numpy>=2.3",
+    "opencv-python-headless>=5.1,<6",
     "pre-commit>=4.7.0",
     "pyinstaller>=6.22,<7",
     "pytest>=9.2.0",

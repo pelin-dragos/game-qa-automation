@@ -3,11 +3,11 @@
 Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
 project: the subject is the testing around it.
 
-**Status:** stage 3 (testing the packaged build).
+**Status:** stage 4 (looking at the screen).
 
 ```
 uv run parcelbot                     # play
-uv run pytest                        # everything, the packaged build included (about 30 s)
+uv run pytest                        # everything, the packaged build included (about 1 min)
 uv run pytest -m "not build"         # without packaging the game
 uv run python scripts/spike.py       # same frames on Windows, Linux and in a build?
 ```
@@ -37,6 +37,21 @@ To report a defect found by playing: `uv run parcelbot --record session.txt`, th
 file and the seed. It replays with `--headless --seed N --inputs session.txt`. A session that used
 `CONTINUE` also needs the save file it started from.
 
+## Looking at the screen
+
+- **Approved pictures:** ten screens in `baselines/screens` must match pixel for pixel.
+- **Rules on every frame of a whole game:** the top bar is read with OpenCV and must agree with
+  what is on the floor; the robot and drones are there and on the grid; the exit looks open only
+  when every battery is in.
+
+A failed picture leaves `reports/diff/<name>.png`: expected, actual and the changed pixels marked.
+After an intended change to the looks:
+
+```
+docker compose run --rm --build approve           # what changed?
+docker compose run --rm approve --write           # after looking at it
+```
+
 ## Driving it without a window
 
 ```
@@ -49,4 +64,5 @@ seed and replay give the same game. `--save` chooses the save file, `--level 2` 
 output; an unexpected error is logged with the seed and frame and exits with code 70.
 
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md),
-[stage 3](docs/stage-3-driving.md).
+[stage 3](docs/stage-3-driving.md),
+[stage 4](docs/stage-4-screen.md).

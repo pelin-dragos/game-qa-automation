@@ -5,3 +5,13 @@ services:
     image: game-qa-automation:local
     command: uv run pytest -p no:cacheprovider
     network_mode: none
+  # Compares the screens with the approved pictures, and with --write approves them.
+  approve:
+    image: game-qa-automation:local
+    build: .
+    entrypoint: ["python", "scripts/approve_screens.py"]
+    network_mode: none
+    profiles: [tools]
+    volumes:
+      - ./baselines:/app/baselines
+      - ./reports:/app/reports

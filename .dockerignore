@@ -7,4 +7,5 @@
 !scripts/**
 !tests/**
 !replays/**
+!baselines/**
 **/__pycache__
