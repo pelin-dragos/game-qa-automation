@@ -31,7 +31,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts"]
+pythonpath = ["scripts", "."]
 addopts = "-ra --strict-markers --strict-config --import-mode=prepend"
 markers = ["build: runs the packaged game (skip with -m 'not build')"]
 
@@ -45,7 +45,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "PT", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests", "scripts"]
+files = ["src", "tests", "scripts", "planted"]
 # Two conftest.py files: name modules by their path.
 explicit_package_bases = true
 mypy_path = "src:scripts:tests/packaged"

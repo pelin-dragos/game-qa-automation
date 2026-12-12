@@ -3,7 +3,7 @@
 Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
 project: the subject is the testing around it.
 
-**Status:** stage 5 (exploring).
+**Status:** stage 6 (planted defects).
 
 ```
 uv run parcelbot                     # play
@@ -64,6 +64,16 @@ defect. Runs that fail the same way become one defect, its inputs are shortened,
 `reports/defects/index.html` shows the command that reproduces it, the screen just before, and the
 log. A crash is something it can see; a wrong score or a wrong picture is not.
 
+## Can the tests fail?
+
+```
+uv run python scripts/prove_defects.py
+```
+
+21 [planted defects](docs/planted-defects.md), one at a time, each with the tests named for it in
+advance. All 21 are caught. It needs the game's source files to be committed, and it puts them
+back after each one.
+
 ## Driving it without a window
 
 ```
@@ -78,4 +88,5 @@ output; an unexpected error is logged with the seed and frame and exits with cod
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md),
 [stage 3](docs/stage-3-driving.md),
 [stage 4](docs/stage-4-screen.md),
-[stage 5](docs/stage-5-exploring.md).
+[stage 5](docs/stage-5-exploring.md),
+[stage 6](docs/stage-6-defects.md).

@@ -77,6 +77,13 @@ def test_a_drone_turns_round_at_a_wall(playing: Start) -> None:
     assert game.drones == (Drone(13, 3, -1, 0),)
 
 
+def test_a_drone_turns_round_at_a_wall_inside_the_room(playing: Start) -> None:
+    assert (7, 1) in PARSED[0].walls
+    game = playing(Drone(6, 1, 1, 0))
+    press(game, "." * DRONE_PERIOD)
+    assert game.drones == (Drone(5, 1, -1, 0),)
+
+
 def test_nothing_moves_while_paused(playing: Start) -> None:
     game = playing(Drone(5, 3, 1, 0))
     press(game, "PRRRR" + "." * 3 * DRONE_PERIOD)
