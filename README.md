@@ -3,7 +3,7 @@
 Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
 project: the subject is the testing around it.
 
-**Status:** stage 4 (looking at the screen).
+**Status:** stage 5 (exploring).
 
 ```
 uv run parcelbot                     # play
@@ -52,6 +52,18 @@ docker compose run --rm --build approve           # what changed?
 docker compose run --rm approve --write           # after looking at it
 ```
 
+## Exploring
+
+```
+uv run python scripts/explore.py --runs 100      # about 4 minutes
+```
+
+A bot plays the packaged build with made-up inputs, heading for places it has not been and keeping
+clear of drones. A crash, a hang, a silent exit or a save the game wrote and then refuses is a
+defect. Runs that fail the same way become one defect, its inputs are shortened, and
+`reports/defects/index.html` shows the command that reproduces it, the screen just before, and the
+log. A crash is something it can see; a wrong score or a wrong picture is not.
+
 ## Driving it without a window
 
 ```
@@ -65,4 +77,5 @@ output; an unexpected error is logged with the seed and frame and exits with cod
 
 Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md),
 [stage 3](docs/stage-3-driving.md),
-[stage 4](docs/stage-4-screen.md).
+[stage 4](docs/stage-4-screen.md),
+[stage 5](docs/stage-5-exploring.md).
