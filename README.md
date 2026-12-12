@@ -1,5 +1,7 @@
 # game-qa-automation
 
+[![CI](https://github.com/pelin-dragos/game-qa-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/pelin-dragos/game-qa-automation/actions/workflows/ci.yml)
+
 Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
 project: the subject is the testing around it.
 

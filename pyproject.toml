@@ -20,6 +20,7 @@ module-name = "parcelbot"
 
 [dependency-groups]
 dev = [
+    "allure-pytest>=2.16.2",
     "mypy>=2.4.1",
     "numpy>=2.3",
     "opencv-python-headless>=5.1,<6",
