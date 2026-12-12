@@ -1,0 +1,7 @@
+name: game-qa
+services:
+  checks:
+    build: .
+    image: game-qa-automation:local
+    command: uv run pytest -p no:cacheprovider
+    network_mode: none
