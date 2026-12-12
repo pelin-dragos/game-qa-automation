@@ -51,7 +51,7 @@ def run(command: list[str], replay: Path) -> tuple[str, float, float]:
 
 
 def measure() -> dict[str, object]:
-    moves = "".join(random.Random(SEED).choices("UDLR.", k=MOVES))
+    moves = "E" + "".join(random.Random(SEED).choices("UDLR.", k=MOVES - 1))
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         replay = work / "replay.txt"

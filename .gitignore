@@ -15,3 +15,5 @@ build/
 dist/
 reports/
 *.spec
+parcelbot-save.json
+*.tmp
