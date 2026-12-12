@@ -1,0 +1,11 @@
+ERROR    parcelbot:__main__.py:135 crash seed=5 frame=1
+Traceback (most recent call last):
+  File "/home/runner/work/game-qa-automation/game-qa-automation/src/parcelbot/__main__.py", line 111, in main
+    digest, last = replay(game, keys, window, args.frames)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/game-qa-automation/game-qa-automation/src/parcelbot/__main__.py", line 44, in replay
+    game.step(key)
+    ~~~~~~~~~^^^^^
+  File "/home/runner/work/game-qa-automation/game-qa-automation/tests/test_crash.py", line 14, in broken
+    raise ZeroDivisionError
+ZeroDivisionError

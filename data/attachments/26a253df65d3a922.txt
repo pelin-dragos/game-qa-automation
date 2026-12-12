@@ -1,0 +1,7 @@
+Runs: 6
+Inputs: 3233
+Bot seed: 1
+Level 1 floor visited: 99 of 99
+Level 2 floor visited: 91 of 91
+Level 3 floor visited: 37 of 74
+Screens reached: menu, paused, playing

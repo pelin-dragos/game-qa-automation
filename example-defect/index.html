@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploration: 1 defect(s)</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem; }
+table { border-collapse: collapse; } th, td { border: 1px solid #888; padding: .3rem .6rem; }
+pre { overflow-x: auto; border: 1px solid #888; padding: .6rem; }
+img { max-width: 100%; }
+@media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } }
+</style>
+</head>
+<body>
+<main>
+<h1>1 defect(s)</h1>
+<table><caption>The exploration that looked</caption><tr><th scope="row">Note</th><td>Example: the defect was planted on purpose (saving on level 2 crashes).</td></tr><tr><th scope="row">Runs</th><td>20</td></tr><tr><th scope="row">Inputs</th><td>28733</td></tr><tr><th scope="row">Bot seed</th><td>1</td></tr><tr><th scope="row">Level 1 floor visited</th><td>99 of 99</td></tr><tr><th scope="row">Level 2 floor visited</th><td>91 of 91</td></tr><tr><th scope="row">Level 3 floor visited</th><td>71 of 74</td></tr><tr><th scope="row">Screens reached</th><td>lost, menu, paused, playing</td></tr></table>
+<section>
+<h2>IndexError in game.py:_save</h2>
+<p>Seen in 12 run(s). Shortest inputs found: 62
+(<a href="5466a6fcd0/replay.txt">replay.txt</a>).</p>
+<p>To reproduce: <code>parcelbot --headless --seed 743 --level 3 --inputs replay.txt</code></p>
+<p><img src="5466a6fcd0/before.png" alt="The screen one input before the defect"></p><pre>INFO start seed=743
+INFO level=3 start frame=0 lives=3
+INFO level=1 start frame=7 lives=3
+INFO battery at=3,2 left=3 frame=10
+INFO battery at=2,8 left=2 frame=19
+INFO battery at=9,8 left=1 frame=40
+INFO battery at=11,2 left=0 frame=50
+INFO level=1 done frame=59
+INFO level=2 start frame=59 lives=3
+ERROR crash seed=743 frame=62
+Traceback (most recent call last):
+  File &quot;__main__.py&quot;, line 111, in main
+  File &quot;__main__.py&quot;, line 44, in replay
+  File &quot;parcelbot/game.py&quot;, line 117, in step
+  File &quot;parcelbot/game.py&quot;, line 152, in _paused
+  File &quot;parcelbot/game.py&quot;, line 212, in _save
+IndexError</pre>
+</section>
+</main>
+</body>
+</html>
