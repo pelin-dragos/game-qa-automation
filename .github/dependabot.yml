@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Actions are pinned by commit SHA; Dependabot proposes the new SHA and keeps the version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week after a release: most compromised releases are pulled within days.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      dev-tools:
+        dependency-type: development
+      runtime:
+        dependency-type: production
+    commit-message:
+      prefix: "deps"
+
+# The Python image is pinned by digest in the Dockerfile and updated by hand: a new Python can
+# change the pixels, and the approved pictures are looked at when it does.

@@ -67,7 +67,7 @@ def narrow(command: Sequence[str], defect: Defect, out: Path) -> None:
 
 
 def run_exploration(
-    command: Sequence[str], runs: int, length: int, seed: int, out: Path
+    command: Sequence[str], runs: int, length: int, seed: int, out: Path, note: str = ""
 ) -> list[Defect]:
     shutil.rmtree(out, ignore_errors=True)
     found: dict[str, Defect] = {}
@@ -88,7 +88,8 @@ def run_exploration(
             found[what] = Defect(what, keys, game_seed, level, run.log)
     for defect in found.values():
         narrow(command, defect, out)
-    facts = [("Runs", str(runs)), ("Inputs", str(inputs)), ("Bot seed", str(seed))]
+    facts = [("Note", note)] if note else []
+    facts += [("Runs", str(runs)), ("Inputs", str(inputs)), ("Bot seed", str(seed))]
     for index in range(len(PARSED)):
         cells = len(covered.cells.get(index, set()))
         facts.append((f"Level {index + 1} floor visited", f"{cells} of {len(floor(index))}"))
