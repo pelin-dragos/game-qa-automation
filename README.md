@@ -2,93 +2,77 @@
 
 [![CI](https://github.com/pelin-dragos/game-qa-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/pelin-dragos/game-qa-automation/actions/workflows/ci.yml)
 
-Automated checks of a game build. The game, `Parcel Bot`, is a small original one made for this
-project: the subject is the testing around it.
+Automated testing of a game build: does it start, can the levels still be finished, does it crash,
+does it look as it should. The game, **Parcel Bot**, is a small original one made for this project.
 
-**Status:** stage 6 (planted defects).
+![The packaged game playing a recorded replay of all three levels](docs/demo.gif)
+
+[Test report](https://pelin-dragos.github.io/game-qa-automation/) ·
+[Latest exploration](https://pelin-dragos.github.io/game-qa-automation/exploration/) ·
+[What a defect report looks like](https://pelin-dragos.github.io/game-qa-automation/example-defect/)
+(a defect planted on purpose)
+
+## Try it
+
+Needs [uv](https://docs.astral.sh/uv/); Docker only for the container commands.
 
 ```
-uv run parcelbot                     # play
-uv run pytest                        # everything, the packaged build included (about 1 min)
-uv run pytest -m "not build"         # without packaging the game
-uv run python scripts/spike.py       # same frames on Windows, Linux and in a build?
+git clone https://github.com/pelin-dragos/game-qa-automation
+cd game-qa-automation
+uv run pytest                        # packages the game and tests it, about 1 minute
+uv run parcelbot                     # play it
+docker compose run --rm checks       # the same tests in a Linux container
 ```
 
-## The game
+## How it is tested
 
-Collect every battery, then reach the exit. Drones patrol; touching one costs a life and restarts
-the level. Three levels, three lives.
+The build takes a seed and a file with one input per frame, so every run can be repeated and needs
+no screen or keyboard.
 
-| Key | Does |
+| Check | What it does |
 |---|---|
-| Arrows | move; choose in a menu |
-| Enter | confirm |
-| P or Esc | pause, resume |
+| Smoke | the build starts, plays, pauses and quits cleanly |
+| Replays | recorded inputs still finish each level and the whole game |
+| Save and load | saved in one run, continued in the next, ends the same; a broken save is refused |
+| Approved pictures | ten screens match pixel for pixel; a failure shows expected, actual and the difference |
+| Frame rules | on every frame of a game, OpenCV reads the top bar and compares it with what is on the floor |
+| Exploration | a bot plays with made-up inputs; crashes are grouped, shortened and reported |
+| [Planted defects](docs/planted-defects.md) | 21 defects, each must make its named tests fail: all do |
 
-Save from the pause menu; `CONTINUE` in the main menu loads it.
+More in [the test strategy](docs/test-strategy.md), [the metrics](docs/metrics.md) and
+[the decisions](docs/adr/).
 
-## Testing a build
+## What it does not check, and why
 
-`uv run pytest tests/packaged` packages the game with PyInstaller and checks the result from
-outside: it starts and quits, the recorded replays in `replays/` still finish each level, and a
-save continues as if the game had never stopped. Set `PARCELBOT_BUILD` to an executable to test
-that one instead. After an intended change to a level or a rule:
-`uv run python scripts/record_replays.py`, and read the diff.
+- **Whether the game is good:** speed, difficulty and feel need a person.
+- **Real keyboards and timing:** inputs are fed frame by frame.
+- **Sound, frame rate under load, screen scaling, macOS.**
+- **Wrong rules, during exploration:** the bot sees crashes, hangs and refused saves only.
+- It is a small 2D game with no engine such as Unity or Unreal.
 
-To report a defect found by playing: `uv run parcelbot --record session.txt`, then attach the
-file and the seed. It replays with `--headless --seed N --inputs session.txt`. A session that used
-`CONTINUE` also needs the save file it started from.
-
-## Looking at the screen
-
-- **Approved pictures:** ten screens in `baselines/screens` must match pixel for pixel.
-- **Rules on every frame of a whole game:** the top bar is read with OpenCV and must agree with
-  what is on the floor; the robot and drones are there and on the grid; the exit looks open only
-  when every battery is in.
-
-A failed picture leaves `reports/diff/<name>.png`: expected, actual and the changed pixels marked.
-After an intended change to the looks:
+## Commands
 
 ```
-docker compose run --rm --build approve           # what changed?
-docker compose run --rm approve --write           # after looking at it
+uv run python scripts/explore.py --runs 100          # explore; reports/defects/index.html
+uv run python scripts/prove_defects.py               # plant each defect and check it is caught
+uv run python scripts/record_replays.py              # after a level or rule changes on purpose
+docker compose run --rm --build approve              # what looks different? add --write to accept
+uv run parcelbot --record session.txt                # record your own play, to report a defect
+uv run parcelbot --headless --seed 1 --inputs replays/whole-game.txt --frames out
 ```
 
-## Exploring
+Game keys: arrows move and choose, Enter confirms, P or Esc pauses. Collect every battery, then
+reach the exit; touching a drone costs one of three lives. A headless replay uses `U D L R`, `.`,
+`E` and `P`; a crash is logged with seed and frame and exits with code 70.
 
-```
-uv run python scripts/explore.py --runs 100      # about 4 minutes
-```
+## Layout
 
-A bot plays the packaged build with made-up inputs, heading for places it has not been and keeping
-clear of drones. A crash, a hang, a silent exit or a save the game wrote and then refuses is a
-defect. Runs that fail the same way become one defect, its inputs are shortened, and
-`reports/defects/index.html` shows the command that reproduces it, the screen just before, and the
-log. A crash is something it can see; a wrong score or a wrong picture is not.
+| Path | Holds |
+|---|---|
+| `src/parcelbot/` | the game |
+| `scripts/` | driving the build, the eyes, the bot, the reports |
+| `tests/`, `planted/` | the tests and the planted defects |
+| `replays/`, `baselines/` | recorded inputs and approved pictures |
+| `docs/` | strategy, decisions, metrics, notes of each stage |
 
-## Can the tests fail?
-
-```
-uv run python scripts/prove_defects.py
-```
-
-21 [planted defects](docs/planted-defects.md), one at a time, each with the tests named for it in
-advance. All 21 are caught. It needs the game's source files to be committed, and it puts them
-back after each one.
-
-## Driving it without a window
-
-```
-uv run python scripts/route.py --seed 7 > win.txt
-uv run parcelbot --headless --seed 7 --inputs win.txt --frames out
-```
-
-A replay holds one input per frame: `U D L R` move, `.` nothing, `E` confirm, `P` pause. The same
-seed and replay give the same game. `--save` chooses the save file, `--level 2` starts on a level. The log goes to standard
-output; an unexpected error is logged with the seed and frame and exits with code 70.
-
-Notes: [stage 1](docs/stage-1-spike.md), [stage 2](docs/stage-2-game.md),
-[stage 3](docs/stage-3-driving.md),
-[stage 4](docs/stage-4-screen.md),
-[stage 5](docs/stage-5-exploring.md),
-[stage 6](docs/stage-6-defects.md).
+MIT licence. See [CONTRIBUTING](CONTRIBUTING.md).
