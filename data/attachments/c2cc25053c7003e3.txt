@@ -1,5 +1,0 @@
-149 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
-150 INFO: Python: 3.14.4
-152 INFO: Platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
-152 INFO: Python environment: /home/runner/work/game-qa-automation/game-qa-automation/.venv
-153 INFO: wrote /tmp/pytest-of-runner/pytest-0/package0/build/parcelbot.spec
